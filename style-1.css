@@ -56,11 +56,11 @@ header{
     border-radius: 30px;
     text-decoration: none;
     color: black;
-    width: 80px; 
+    width: 80px;transition: transform 0.3s ease;
 }
 .btn-signup:hover{
     background-color:#FCE721;
-    cursor: pointer;border-radius: 30px;
+    cursor: pointer;border-radius: 30px;transform: scale(1.05);
 }
 .head_1{
     margin-left: 83px;margin-bottom: 60px;
@@ -79,6 +79,10 @@ header{
     width: 1318px; 
     box-shadow: 0 5px 3px 0px rgba(0, 0, 0, 0.29);
     font-size: 20px;
+    transition: transform 0.3s ease;
+}
+.search-box:hover {
+    transform: scale(1.01);
 }
 .search-group {
     display: flex;
@@ -157,6 +161,10 @@ header{
 }
 .card{
     width: 256px;height: 131px;border-radius: 30px;
+    transition: transform 0.3s ease;cursor: pointer;
+}
+.card:hover {
+    transform: scale(1.05);
 }
 #n-1{
     background-color: #E5F8F8;
@@ -283,6 +291,10 @@ header{
     flex-direction: column;
     align-items: center;
     cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.featured-card-container:hover{
+    cursor: pointer;border-radius: 30px;transform: scale(1.05);
 }
 .featured-card-image {
     width: 280px;
@@ -378,14 +390,14 @@ header{
 .p-button {
     background-color: #FEED5A;
     width: 250px;height: 77px;
-    /* padding: 20px; */
     border-radius: 30px;
     text-align: center;
     cursor: pointer;
     transition: background-color 0.2s;
+    transition: transform 0.3s ease;
 }
 .p-button:hover {
-    background-color: #FCE721;
+    background-color: #FCE721;cursor: pointer;border-radius: 30px;transform: scale(1.05);
 }
 .p-button p {
     font-size: 18px;
@@ -405,3 +417,7 @@ header{
     height: 109px;
     object-fit: contain;
 }
+
+
+
+
