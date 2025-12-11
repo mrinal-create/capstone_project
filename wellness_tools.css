@@ -1,0 +1,246 @@
+/* Import the font used across your project */
+@import url('https://fonts.googleapis.com/css2?family=Aleo:wght@400;700&display=swap');
+
+/* Ensure box-sizing is applied globally—essential for width: 100% to work correctly */
+*, *::before, *::after {
+    box-sizing: border-box; 
+    /* Added to ensure this rule is at the top if it was missing */
+}
+
+body {
+    background-color: #FDF9E7; /* Light yellow background to match your site */
+    font-family: 'Aleo', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 0; /* Vertical padding for the page content */
+}
+
+/* ------------------- Multi-Tool Page Styles ------------------- */
+
+.tools-page-container {
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+}
+.page-title {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #333;
+    text-align: center;
+    margin-bottom: 10px;
+}
+.page-subtitle {
+    font-size: 1em;
+    color: #666;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* 🎯 Tool Section Wrapper - Defines the outer card/shadow */
+.tool-section {
+    margin-bottom: 50px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+.section-title {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #00796b;
+    margin-bottom: 0;
+    border-bottom: 2px solid #e5f8f8;
+    padding: 20px 20px 10px 20px;
+}
+
+/* ------------------- Individual Tool Card Styles ------------------- */
+
+.bmi-card, .tool-card {
+    background-color: #ffffff;
+    border-radius: 15px;
+    /* This padding is the 'safe zone' for inputs */
+    padding: 20px; 
+    text-align: center;
+    padding-top: 30px; 
+}
+
+.tool-title {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.tool-subtitle {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* Input Styles */
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+    /* 🎯 FIX: Remove any left/right padding/margin from this element 
+       so the input inside can correctly use 100% of the available width. */
+}
+/* Style for select dropdowns */
+.input-group select {
+    appearance: none;
+    background-color: white;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23333333" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.617h9.578L7.247 11.14z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.input-group-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.input-group-row .input-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.9em;
+    font-weight: 700;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.input-group input:not([type="radio"]) {
+    width: 100%; 
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus, .input-group select:focus {
+    border-color: #F8ED96;
+    outline: none;
+}
+
+/* Button Styles */
+#calculate-bmi-btn, #calculate-bmr-btn, #calculate-water-btn, #calculate-hr-btn {
+    width: 100%;
+    background-color: #FEED5A;
+    color: #333;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 20px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+#calculate-bmi-btn:hover, #calculate-bmr-btn:hover, #calculate-water-btn:hover, #calculate-hr-btn:hover {
+   background-color:#FCE721;
+   transform: scale(1.03);
+}
+
+/* Result Area */
+.result-area {
+    margin-top: 30px;
+    padding: 20px 0;
+    border-top: 1px solid #eee;
+}
+
+.result-label {
+    font-size: 1em;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.result-value {
+    font-size: 3em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+}
+.result-value-small { /* For Heart Rate display */
+    font-size: 2em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+
+/* Status Messages */
+.status-message {
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 1em;
+}
+.status-message.error {
+    background-color: #ffeaea;
+    color: #cc0000;
+}
+.status-message.healthy {
+    background-color: #e9f9ee;
+    color: #2e7d32;
+}
+
+/* BMI Chart Styling */
+.bmi-chart-reference {
+    text-align: left;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px dashed #eee;
+}
+
+.bmi-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9em;
+}
+.bmi-list li {
+    padding: 5px 0;
+    border-left: 5px solid transparent;
+    padding-left: 10px;
+    margin-bottom: 3px;
+    transition: background-color 0.3s;
+}
+
+/* Apply status colors to the list items for visualization */
+.bmi-list li.underweight {
+    border-left-color: #00796b;
+    background-color: #e5f8f8;
+}
+.bmi-list li.healthy {
+    border-left-color: #2e7d32;
+    background-color: #e9f9ee;
+}
+.bmi-list li.overweight {
+    border-left-color: #f57f17;
+    background-color: #fff2d6;
+}
+.bmi-list li.obese {
+    border-left-color: #d81b60;
+    background-color: #fbdeec;
+}
+
+
+.disclaimer {
+    margin-top: 20px;
+    font-size: 0.75em;
+    color: #aaa;
+}

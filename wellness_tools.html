@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Wellness Tools - Wellify</title>
+    <link rel="stylesheet" href="wellness_tools.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aleo:wght@400;700&display=swap">
+</head>
+<body>
+    <div class="tools-page-container">
+        <h1 class="page-title">Advanced Health Calculators</h1>
+        <p class="page-subtitle">Tools to help you track your fitness goals, metabolism, and hydration.</p>
+        
+        <!-- ----------------------- 1. BMI CALCULATOR (Styled Correctly) ----------------------- -->
+        <div class="tool-section">
+            <h2 class="section-title">Body Mass Index (BMI) Calculator</h2>
+            <div class="tool-card tool-bmi">
+                <p class="tool-subtitle">Find your BMI and check if you are in a healthy weight range.</p>
+
+                <!-- Unit Selection -->
+                <div class="unit-selector">
+                    <input type="radio" id="metric" name="bmi-units" value="metric" checked>
+                    <label for="metric">Metric (kg/cm)</label>
+                    <input type="radio" id="imperial" name="bmi-units" value="imperial">
+                    <label for="imperial">Imperial (lbs/ft/in)</label>
+                </div>
+                
+                <!-- Metric Inputs -->
+                <div id="bmi-metric-inputs">
+                    <div class="input-group">
+                        <label for="weight-kg">Weight (kg)</label>
+                        <input type="number" id="weight-kg" placeholder="e.g., 70" min="1" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="height-cm">Height (cm)</label>
+                        <input type="number" id="height-cm" placeholder="e.g., 175" min="1" step="1">
+                    </div>
+                </div>
+
+                <!-- Imperial Inputs (Hidden by default) -->
+                <div id="bmi-imperial-inputs" style="display:none;">
+                    <div class="input-group-row">
+                        <div class="input-group">
+                            <label for="weight-lbs">Weight (lbs)</label>
+                            <input type="number" id="weight-lbs" placeholder="e.g., 154" min="1" step="0.1">
+                        </div>
+                    </div>
+                    <div class="input-group-row split">
+                        <div class="input-group">
+                            <label for="height-ft">Height (ft)</label>
+                            <input type="number" id="height-ft" placeholder="e.g., 5" min="0" step="1">
+                        </div>
+                        <div class="input-group">
+                            <label for="height-in">Height (in)</label>
+                            <input type="number" id="height-in" placeholder="e.g., 9" min="0" max="11" step="1">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="calculate-bmi-btn">Calculate BMI</button>
+
+                <div class="result-area">
+                    <p id="bmi-result-label" class="result-label">Your BMI is:</p>
+                    <p id="bmi-result-value" class="result-value">--</p>
+                    <p id="bmi-status-message" class="status-message">Enter your details above.</p>
+                </div>
+                
+                <!-- BMI Category Reference Chart -->
+                <div class="bmi-chart-reference">
+                    <h3>BMI Category Guide:</h3>
+                    <ul class="bmi-list">
+                        <li class="underweight">Below 18.5: Underweight</li>
+                        <li class="healthy">18.5 - 24.9: Healthy Weight</li>
+                        <li class="overweight">25.0 - 29.9: Overweight</li>
+                        <li class="obese">30.0 and above: Obesity</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ----------------------- 2. BMR / Calorie Calculator ----------------------- -->
+        <div class="tool-section">
+            <h2 class="section-title">Metabolism & Calorie Needs (BMR)</h2>
+            <div class="tool-card tool-bmr">
+                <p class="tool-subtitle">Estimate your Basal Metabolic Rate and daily maintenance calories.</p>
+
+                <div class="input-group">
+                    <label for="bmr-gender">Gender</label>
+                    <select id="bmr-gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="bmr-age">Age (years)</label>
+                    <input type="number" id="bmr-age" placeholder="e.g., 30" min="15" step="1">
+                </div>
+
+                <div class="input-group">
+                    <label for="bmr-weight-kg">Weight (kg)</label>
+                    <input type="number" id="bmr-weight-kg" placeholder="e.g., 70" min="1" step="0.1">
+                </div>
+
+                <div class="input-group">
+                    <label for="bmr-height-cm">Height (cm)</label>
+                    <input type="number" id="bmr-height-cm" placeholder="e.g., 175" min="1" step="1">
+                </div>
+                
+                <div class="input-group">
+                    <label for="activity-level">Activity Level</label>
+                    <select id="activity-level">
+                        <option value="1.2">Sedentary (little or no exercise)</option>
+                        <option value="1.375">Lightly Active (light exercise/sports 1-3 days/week)</option>
+                        <option value="1.55">Moderately Active (moderate exercise/sports 3-5 days/week)</option>
+                        <option value="1.725">Very Active (hard exercise/sports 6-7 days/week)</option>
+                        <option value="1.9">Extra Active (very hard exercise/physical job)</option>
+                    </select>
+                </div>
+
+                <button id="calculate-bmr-btn">Calculate Calories</button>
+
+                <div class="result-area">
+                    <p id="bmr-result-label" class="result-label">Daily Maintenance Calories:</p>
+                    <p id="bmr-result-value" class="result-value">--</p>
+                    <p id="bmr-status-message" class="status-message">Your energy needs based on activity.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ----------------------- 3. Water Intake Calculator ----------------------- -->
+        <div class="tool-section">
+            <h2 class="section-title">Daily Water Intake</h2>
+            <div class="tool-card tool-water">
+                 <p class="tool-subtitle">Determine your recommended daily water intake (in liters).</p>
+                <div class="input-group">
+                    <label for="water-weight-kg">Weight (kg)</label>
+                    <input type="number" id="water-weight-kg" placeholder="e.g., 70" min="1" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="water-activity">Minutes of Daily Intense Exercise</label>
+                    <input type="number" id="water-activity" placeholder="e.g., 30" min="0" step="5">
+                </div>
+                <button id="calculate-water-btn">Calculate Intake</button>
+                <div class="result-area">
+                    <p id="water-result-label" class="result-label">Recommended Water Goal:</p>
+                    <p id="water-result-value" class="result-value">--</p>
+                    <p id="water-status-message" class="status-message">Hydration is key to wellness!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ----------------------- 4. Target Heart Rate Calculator ----------------------- -->
+        <div class="tool-section">
+            <h2 class="section-title">Target Heart Rate (THR)</h2>
+            <div class="tool-card tool-hr">
+                 <p class="tool-subtitle">Find your target heart rate zones for fat burn and cardio.</p>
+                <div class="input-group">
+                    <label for="hr-age">Age (years)</label>
+                    <input type="number" id="hr-age" placeholder="e.g., 30" min="15" step="1">
+                </div>
+                <button id="calculate-hr-btn">Calculate Zones</button>
+                <div class="result-area">
+                    <p class="result-label">Fat Burning Zone (60-70%):</p>
+                    <p id="fat-burn-zone" class="result-value-small">--</p>
+                    <p class="result-label">Cardio Zone (70-80%):</p>
+                    <p id="cardio-zone" class="result-value-small">--</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="disclaimer">Disclaimer: These tools provide estimates and are not substitutes for professional medical advice.</p>
+    </div>
+
+    <script>
+        // ------------------ 1. BMI CALCULATOR LOGIC ------------------
+        const metricInputs = document.getElementById('bmi-metric-inputs');
+        const imperialInputs = document.getElementById('bmi-imperial-inputs');
+        const unitRadios = document.querySelectorAll('input[name="bmi-units"]');
+        
+        // BMI Inputs
+        const weightKgInput = document.getElementById('weight-kg');
+        const heightCmInput = document.getElementById('height-cm');
+        const weightLbsInput = document.getElementById('weight-lbs');
+        const heightFtInput = document.getElementById('height-ft');
+        const heightInInput = document.getElementById('height-in');
+        
+        const calculateBmiBtn = document.getElementById('calculate-bmi-btn');
+        const bmiResultValue = document.getElementById('bmi-result-value');
+        const bmiStatusMessage = document.getElementById('bmi-status-message');
+
+        // BMI Unit Toggle Logic (local function names changed to avoid conflicts)
+        unitRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (radio.value === 'metric') {
+                    metricInputs.style.display = 'block';
+                    imperialInputs.style.display = 'none';
+                } else {
+                    metricInputs.style.display = 'none';
+                    imperialInputs.style.display = 'block';
+                }
+                bmiResultValue.textContent = '--';
+                bmiStatusMessage.textContent = 'Enter your details above.';
+                bmiStatusMessage.className = 'status-message';
+            });
+        });
+
+        const handleBmiInvalidInput = () => {
+            bmiResultValue.textContent = '--';
+            bmiStatusMessage.textContent = 'Please enter valid weight and height.';
+            bmiStatusMessage.className = 'status-message error';
+        };
+
+        const updateBmiStatus = (bmi) => {
+            let message = '';
+            let className = 'status-message';
+
+            if (bmi < 18.5) {
+                message = 'Underweight - Aim for a healthy increase.';
+                className += ' underweight';
+            } else if (bmi >= 18.5 && bmi < 24.9) {
+                message = 'Healthy Weight - Excellent work!';
+                className += ' healthy';
+            } else if (bmi >= 25 && bmi < 29.9) {
+                message = 'Overweight - Consider consulting a professional.';
+                className += ' overweight';
+            } else {
+                message = 'Obesity - Seek medical guidance.';
+                className += ' obese';
+            }
+
+            bmiStatusMessage.textContent = message;
+            bmiStatusMessage.className = className;
+        };
+        
+        const calculateBMI = () => {
+            let bmi;
+            const unit = document.querySelector('input[name="bmi-units"]:checked').value;
+
+            if (unit === 'metric') {
+                const weight = parseFloat(weightKgInput.value);
+                const heightCm = parseFloat(heightCmInput.value);
+
+                if (isNaN(weight) || isNaN(heightCm) || weight <= 0 || heightCm <= 0) {
+                    return handleBmiInvalidInput();
+                }
+                const heightM = heightCm / 100;
+                bmi = weight / (heightM * heightM);
+
+            } else { // Imperial
+                const weightLbs = parseFloat(weightLbsInput.value);
+                const heightFt = parseFloat(heightFtInput.value || 0);
+                const heightIn = parseFloat(heightInInput.value || 0);
+                
+                if (isNaN(weightLbs) || weightLbs <= 0 || (heightFt <= 0 && heightIn <= 0) ) {
+                    return handleBmiInvalidInput();
+                }
+
+                const totalInches = (heightFt * 12) + heightIn;
+                if (totalInches <= 0) {
+                    return handleBmiInvalidInput();
+                }
+                
+                bmi = (weightLbs / (totalInches * totalInches)) * 703;
+            }
+
+            const roundedBMI = bmi.toFixed(1);
+            bmiResultValue.textContent = roundedBMI;
+            updateBmiStatus(bmi);
+        };
+        calculateBmiBtn.addEventListener('click', calculateBMI);
+
+
+        // ------------------ 2. BMR/CALORIE LOGIC ------------------
+        const calculateBMRBtn = document.getElementById('calculate-bmr-btn');
+        const bmrResultValue = document.getElementById('bmr-result-value');
+        const bmrStatusMessage = document.getElementById('bmr-status-message');
+
+        const calculateBMR = () => {
+            const age = parseFloat(document.getElementById('bmr-age').value);
+            const weight = parseFloat(document.getElementById('bmr-weight-kg').value);
+            const height = parseFloat(document.getElementById('bmr-height-cm').value);
+            const gender = document.getElementById('bmr-gender').value;
+            const activityFactor = parseFloat(document.getElementById('activity-level').value);
+
+            if (isNaN(age) || isNaN(weight) || isNaN(height) || age <= 0 || weight <= 0 || height <= 0) {
+                bmrResultValue.textContent = '--';
+                bmrStatusMessage.textContent = 'Please enter valid details.';
+                bmrStatusMessage.className = 'status-message error';
+                return;
+            }
+
+            let bmr;
+            // Mifflin-St Jeor Equation (Most widely accepted)
+            if (gender === 'male') {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+            } else {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+            }
+
+            const maintenanceCalories = Math.round(bmr * activityFactor);
+
+            bmrResultValue.textContent = maintenanceCalories.toLocaleString() + ' kcal';
+            bmrStatusMessage.textContent = 'Your BMR is ' + Math.round(bmr) + ' kcal. Daily maintenance is based on your activity.';
+            bmrStatusMessage.className = 'status-message healthy';
+        };
+        calculateBMRBtn.addEventListener('click', calculateBMR);
+
+
+        // ------------------ 3. WATER INTAKE LOGIC ------------------
+        const calculateWaterBtn = document.getElementById('calculate-water-btn');
+        const waterResultValue = document.getElementById('water-result-value');
+        const waterStatusMessage = document.getElementById('water-status-message');
+
+        const calculateWater = () => {
+            const weightKg = parseFloat(document.getElementById('water-weight-kg').value);
+            const activityMins = parseFloat(document.getElementById('water-activity').value || 0);
+            
+            if (isNaN(weightKg) || weightKg <= 0) {
+                waterResultValue.textContent = '--';
+                waterStatusMessage.textContent = 'Please enter a valid weight.';
+                waterStatusMessage.className = 'status-message error';
+                return;
+            }
+
+            // Base recommendation: Weight in kg * 33ml
+            const baseIntakeMl = weightKg * 33;
+            
+            // Add 350ml (approx 12oz) for every 30 minutes of intense exercise
+            const exerciseBonusMl = (activityMins / 30) * 350;
+            
+            const totalIntakeMl = baseIntakeMl + exerciseBonusMl;
+            const totalIntakeLiters = (totalIntakeMl / 1000).toFixed(2);
+
+            waterResultValue.textContent = totalIntakeLiters + ' Liters';
+            waterStatusMessage.textContent = `Based on your weight and ${activityMins} minutes of activity.`;
+            waterStatusMessage.className = 'status-message healthy';
+        };
+        calculateWaterBtn.addEventListener('click', calculateWater);
+
+
+        // ------------------ 4. HEART RATE LOGIC ------------------
+        const calculateHRBtn = document.getElementById('calculate-hr-btn');
+        const fatBurnZone = document.getElementById('fat-burn-zone');
+        const cardioZone = document.getElementById('cardio-zone');
+
+        const calculateHR = () => {
+            const age = parseFloat(document.getElementById('hr-age').value);
+            
+            if (isNaN(age) || age < 15) {
+                fatBurnZone.textContent = 'Invalid Age';
+                cardioZone.textContent = 'Invalid Age';
+                return;
+            }
+
+            // Maximum Heart Rate (MHR) = 220 - Age
+            const mhr = 220 - age;
+
+            // Fat Burning Zone (60% to 70% of MHR)
+            const fatBurnMin = Math.round(mhr * 0.60);
+            const fatBurnMax = Math.round(mhr * 0.70);
+
+            // Cardio Zone (70% to 80% of MHR)
+            const cardioMin = Math.round(mhr * 0.70);
+            const cardioMax = Math.round(mhr * 0.80);
+
+            fatBurnZone.textContent = `${fatBurnMin} - ${fatBurnMax} BPM`;
+            cardioZone.textContent = `${cardioMin} - ${cardioMax} BPM`;
+        };
+        calculateHRBtn.addEventListener('click', calculateHR);
+    </script>
+</body>
+</html>
